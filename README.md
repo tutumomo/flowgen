@@ -1,202 +1,177 @@
-<img src="./ui/public/logo-full.png" width="320" />
+<img src="./frontend/public/logo.png" width="76" />
 
-![flow-1](./website/static/img/screenshot-flow-1.png)
+# Agentok Studio
 
-# FlowGen - AutoGen Visualized
+**AG2 Visualized - Build Agentic Apps with Drag-and-Drop Simplicity.**
 
-[![Open in Dev Containers](https://img.shields.io/static/v1?label=Dev%20Containers&message=Open&color=blue&logo=visualstudiocode)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/tiwater/flowgen)
-[![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-Open-blue?style=flat&logo=github)](https://codespaces.new/tiwater/flowgen)
+[![Open in Dev Containers](https://img.shields.io/static/v1?label=Dev%20Containers&message=Open&color=blue&logo=visualstudiocode)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/dustland/agentok)
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-Open-blue?style=flat&logo=github)](https://codespaces.new/dustland/agentok)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/tiwater/flowgen)
-[![GitHub star chart](https://img.shields.io/github/stars/tiwater/flowgen?style=social)](https://star-history.com/#tiwater/flowgen)
-[![](https://dcbadge.vercel.app/api/server/xBQxwRSWfm?style=social)](https://discord.gg/xBQxwRSWfm)
+![GitHub release](https://img.shields.io/github/v/release/dustland/agentok)
+[![GitHub star](https://img.shields.io/github/stars/dustland/agentok?style=flat&logo=github&color=black&labelColor=gray)](https://star-history.com/#dustland/agentok)
+[![AG2](https://img.shields.io/badge/AG2-v1.0.0b0-brightgreen)](https://github.com/ag2ai/ag2)
 
-## 🤖 What is FlowGen
+> [!IMPORTANT]
+> **Agentok Studio now targets [AG2 v1](https://github.com/ag2ai/ag2) (`ag2==1.0.0b0`).**
+> Codegen emits the protocol-driven API (`import ag2`, `Agent`, and `ag2.network` hubs/channels)—not the classic `autogen` / `ConversableAgent` stack.
+> Some legacy node types (Captain, Nested Chat, Retrieve, GPT Assistant, etc.) are not supported yet and will fail codegen with a clear error.
 
-FlowGen is a tool built for [AutoGen](https://microsoft.github.io/autogen/), a great agent framework from Microsoft and [a lot of contributors](https://github.com/microsoft/autogen?tab=readme-ov-file#contributors-wall).
+🎉 February 10, 2025: Introduced a DeepSeek Assistant Node. Meanwhile, we also added a new feature that allows users to configure the LLM model for all conversable nodes.
 
-We regard AutoGen as one of the best frontier technology for next-generation Multi-Agent Applications. FlowGen elevates this concept, providing intuitive visual tools that streamline the construction and oversight of complex agent-based workflows, thereby simplifying the entire process for creators and developers.
+> [!Note]
+> We're currently busy working on the backend framework project [VibeX](https://github.com/dustland/vibex), as the new backend of Agentok. Please let us know any of your thoughts by [Open an Issue](https://github.com/dustland/vibex/issues/new).
 
-Contributions (Issues, Pull Requests, even Typo-corrections) to this project are welcome! All contributors will be added to the Contribution Wall.
+## 🌟 What is Agentok Studio
 
-### Autoflow
+Agentok Studio is a tool built upon [AG2](https://github.com/ag2ai/ag2) (Previously AutoGen), a powerful agent framework from Microsoft and [a vibrant community of contributors](https://github.com/ag2ai/ag2?tab=readme-ov-file#contributors-wall).
 
-You can create an Autoflow from scratch, or fork from a template. The Autoflow is visualized as a graph, and you can drag and drop nodes to build agents in flow style.
+### Visualizing AG2
 
-![flow-1](./website/static/img/screenshot-flow-1.png)
+We consider AG2 to be at the forefront of next-generation Multi-Agent Applications technology. Agentok Studio takes this concept to the next level by offering intuitive visual tools that streamline the creation and management of complex agent-based workflows.
 
-### Chat
+![group-chat](./frontend/public/images/screenshot/group-chat.png)
 
-You can launch an Autoflow or an Autoflow Template in a chat window, and chat with the agents.
+### Conversation Relations
 
-![chat-1](./website/static/img/screenshot-chat-1.png)
+The relationship between two agents is essential. To incorporate tool calls in a conversation, the LLM must determine which tools to invoke, while informing the user proxy about which nodes to execute. Configuring tools on the edge between these nodes is crucial for optimal operation.
 
-![chat-2](./website/static/img/screenshot-chat-dalle3.png)
+![sequantial-chat](./frontend/public/images/screenshot/sequential-chat.png)
 
-### Template
+You can switch between light and dark themes using the toggle in the top right corner.
 
-Place to share and discover flow templates.
+For more information related to Conversation Patterns, please refer to [Conversation Patterns](https://docs.ag2.ai/docs/tutorial/conversation-patterns).
 
-![template-1](./website/static/img/screenshot-template-1.png)
+### Tools
+
+We provide a tool editor to help you create and manage tools.
+
+![tool-editor](./frontend/public/images/screenshot/tool-editor.png)
+
+The tool can contain variables, which users can configure in the tool management page.
+
+![tool-config](./frontend/public/images/screenshot/tool-config.png)
+
+### Full Visibility of Code and Data
+
+We strive to create a user-friendly tool that generates native Python code with minimal dependencies. Simply put, Agentok Studio is a diagram-based code generator for AG2. The generated code is self-contained and can be executed anywhere as a normal Python program, targeting the official `ag2` 1.0 API (`Agent` + `ag2.network`).
+
+![codegen-1](./frontend/public/images/screenshot/code-generation.png)
+
+As shown above, we provide full visibility into the underlying data representation of the flow for diagnosis and debugging.
+
+We also attached the original logs(stdout and stderr) from AG2 execution, so you can fully understand the underlying execution process:
+
+![logs](./frontend/public/images/screenshot/logs.png)
+
+> [!Note]
+> RAG feature has been removed from this project, as we believe it should be a separate service.
 
 ## 💡 Quickstart
 
-To quickly explore what FlowGen has to offer, simply visit it [https://platform.flowgen.app](https://platform.flowgen.app).
+Visit [https://studio.agentok.ai](https://studio.agentok.ai) to quickly explore Agentok Studio's features. While we offer an online deployment, please note that it is not intended for production use. The service level agreement is not guaranteed, and stored data may be wiped due to breaking changes.
 
-For a more in-depth look at the platform, please refer to our [Getting Started](https://docs.flowgen.app/getting-started) and [other documents](https://docs.flowgen.app).
+After signing in with GitHub, Google, or email, click **Create New Project** to start a new project. Each new project comes with a sample workflow. Switch to the **Chat** tab to begin the conversation.
 
-## Migration of Official Notebooks
+![group-chat](./frontend/public/images/screenshot/group-chat.png)
 
-We made tutorials based on the official notebooks from Autogen repository. You can refer to the original notebook [here](https://github.com/microsoft/autogen/blob/main/notebook/).
+For a more in-depth look at the project, see [Getting Started](https://agentok.ai/docs/getting-started) and [Studio Features](https://agentok.ai/docs/guides/build).
 
-🔲 Planned/Working
-✅ Completed
-🆘 With Issues
-⭕ Out of Scope
+## 🐳 Run the API with Docker (optional)
 
-| Example                                 | Status | Comments                                                                                                                                                             |
-| --------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| simple_chat                             | ✅     | [Simple Chat](https://platform.flowgen.app/templates/yp0appx814q7na1)                                                                                                |
-| auto_feedback_from_code_execution       | ✅     | [Feedback from Code Execution](https://platform.flowgen.app/flows/)                                                                                                  |
-| ~~auto_build~~                          | ⭕     | This is a feature to be considered to add to flow generation. [#40](https://github.com/tiwater/flowgen/issues/40)                                                    |
-| chess                                   | 🔲     | This depends on the feature of importing custom Agent [#38](https://github.com/tiwater/flowgen/issues/38)                                                            |
-| compression                             | ✅     |                                                                                                                                                                      |
-| dalle_and_gpt4v                         | ✅     | Supported with app.extensions                                                                                                                                        |
-| function_call_async                     | ✅     |                                                                                                                                                                      |
-| function_call                           | ✅     |                                                                                                                                                                      |
-| graph_modelling_language                | ⭕     | This is out of project scope. Open an issue if necessary                                                                                                             |
-| group_chat_RAG                          | 🆘     | This notebook does not work                                                                                                                                          |
-| groupchat_research                      | ✅     |                                                                                                                                                                      |
-| groupchat_vis                           | ✅     |                                                                                                                                                                      |
-| groupchat                               | ✅     |                                                                                                                                                                      |
-| hierarchy_flow_using_select_speaker     | 🔲     |                                                                                                                                                                      |
-| human_feedback                          | ✅     | [Human in the Loop](https://platform.flowgen.app/templates/4pbokrvi7zguv48)                                                                                          |
-| inception_function                      | 🔲     |                                                                                                                                                                      |
-| ~~langchain~~                           | ⭕     | No plan to support                                                                                                                                                   |
-| lmm_gpt-4v                              | ✅     |                                                                                                                                                                      |
-| lmm_llava                               | ✅     | Depends on Replicate                                                                                                                                                 |
-| MathChat                                | ✅     | [Math Chat](https://platform.flowgen.app/templates/m337e85xr95omtv)                                                                                                  |
-| oai_assistant_function_call             | ✅     |                                                                                                                                                                      |
-| oai_assistant_groupchat                 | 🆘     | Very slow and not work well, sometimes not returning.                                                                                                                |
-| oai_assistant_retrieval                 | ✅     | [Retrieval (OAI)](https://platform.flowgen.app/templates/tgq6dxu32yzwcgg)                                                                                            |
-| oai_assistant_twoagents_basic           | ✅     |                                                                                                                                                                      |
-| oai_code_interpreter                    | ✅     |                                                                                                                                                                      |
-| planning                                | ✅     | This sample works fine, but does not exit gracefully.                                                                                                                |
-| qdrant_RetrieveChat                     | 🔲     |                                                                                                                                                                      |
-| RetrieveChat                            | 🔲     |                                                                                                                                                                      |
-| stream                                  | 🔲     |                                                                                                                                                                      |
-| teachability                            | 🔲     |                                                                                                                                                                      |
-| teaching                                | 🔲     |                                                                                                                                                                      |
-| two_users                               | ✅     | The response will be very long and should set a large max_tokens.                                                                                                    |
-| video_transcript_translate_with_whisper | ✅     | Depends on ffmpeg lib, should `brew install ffmpeg` and export IMAGEIO_FFMPEG_EXE. Since ffmpeg occupies too much space, the online version has removed the support. |
-| web_info                                | ✅     |                                                                                                                                                                      |
-| cq_math                                 | ⭕     | This example is quite irrelevant to autogen, why not just use OpenAI API?                                                                                            |
-| Async_human_input                       | ⭕     | Need scenario.                                                                                                                                                       |
-| oai_chatgpt_gpt4                        | ⭕     | Fine-tuning, out of project scope                                                                                                                                    |
-| oai_completion                          | ⭕     | Fine-tuning, out of project scope                                                                                                                                    |
+The API can be run in Docker. The frontend is a standard Next.js app — run it with `pnpm dev` locally or deploy to a platform like Railway without a Dockerfile.
 
-## 🐳 Run on Local (with Docker)
+Before starting, prepare the API environment:
 
-The project contains Frontend (Built with Next.js) and Backend service (Built with Flask in Python), and have been fully dockerized.
+```bash
+cp api/.env.sample api/.env
+cp api/OAI_CONFIG_LIST.sample api/OAI_CONFIG_LIST
+```
 
-The easiest way to run on local is using docker-compose:
+Start the API with docker-compose:
 
 ```bash
 docker-compose up -d
 ```
 
-You can also build and run the ui and service separately with docker:
+Or build and run the API image directly:
 
 ```bash
-docker build -t flowgen-api ./api
-docker run -d -p 5004:5004 flowgen-api
-
-docker build -t flowgen-ui ./ui
-docker run -d -p 2855:2855 flowgen-ui
-
-docker build -t flowgen-db ./pocketbase
-docker run -d -p 7676:7676 flowgen-db
+docker build -t agentok-api ./api
+docker run -d -p 5004:5004 --env-file api/.env agentok-api
 ```
 
-(The default port number 2855 is the address of our first office.)
+## 🛠️ Run Locally
 
-## 🚀 Deployment
+### Frontend
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/templates/NCoZBC?referralCode=5I-BUc)
+1. Navigate to the frontend directory: `cd frontend`
+2. Copy `.env.sample` to `.env.local` and configure variables
+3. Install dependencies: `pnpm install`
+4. Start the development server: `pnpm dev`
 
-Railway.app supports the deployment of applications in Dockers. By clicking the "Deploy on Railway" button, you'll streamline the setup and deployment of your application on Railway platform:
+> Note: If you encounter frequent Server Errors related to `useContext`, try removing `--turbo` from the **dev** command in package.json.
 
-1. Click the "Deploy on Railway" button to start the process on Railway.app.
-2. Log in to Railway and set the following environment variables:
-   - `PORT`: Please set for each services as `2855`, `5004`, `7676` respectively.
-3. Confirm the settings and deploy.
-4. After deployment, visit the provided URL to access your deployed application.
+For production, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_BACKEND_URL` in your hosting provider's environment variables before building. These values are baked into the Next.js bundle at build time.
 
-## 🛠️ Run on Local (Without Docker)
+### Backend
 
-If you're interested in contributing to the development of this project or wish to run it from the source code, you have the option to run the ui and service independently. Here's how you can do that:
+1. Navigate to the api directory: `cd api`
+2. Rename `.env.sample` to `.env` and `OAI_CONFIG_LIST.sample` to `OAI_CONFIG_LIST`
+3. Install Poetry
+4. Start the service: `poetry run uvicorn agentok_api.main:app --reload --port 5004`
 
-1. **UI (Frontend)**
+`REPLICATE_API_TOKEN` is required for LLaVA agent functionality.
 
-   - Navigate to the ui directory `cd ui`.
-   - Rename `.env.sample` to `.env.local` and set the value of variables correctly.
-   - Install the necessary dependencies using the appropriate package manager command (e.g., `pnpm install` or `yarn`).
-   - Run the ui service using the start-up script provided (e.g., `pnpm dev` or `yarn dev`).
+**IMPORTANT**: Generated scripts use AG2 1.0 (`ag2==1.0.0b0`). Code execution defaults to a local sandbox (`LocalEnvironment`); for stronger isolation, configure a Docker-backed environment in your own extensions. Provide model credentials via Studio settings or `api/OAI_CONFIG_LIST`.
 
-2. **API (Backend Services)**
+This project uses Supabase for authentication and data storage. Follow [./db/README.md](./db/README.md) to prepare the database and set environment variables (`SUPABASE_*` in `.env.sample`).
 
-   - Switch to the api service directory `cd api`.
-   - Create virtual environment: `python3 -m venv venv`.
-   - Activate virtual environment: `source venv/bin/activate`.
-   - Install all required dependencies: `pip install -r requirements.txt`.
-   - Launch the api service using command `uvicorn app.main:app --reload --port 5004`.
+Use the **anon** key for `NEXT_PUBLIC_SUPABASE_ANON_KEY` (frontend) and the **service role** key for `SUPABASE_SERVICE_KEY` (API).
 
-`REPLICATE_API_TOKEN` is needed for LLaVa agent. If you need to use this agent, make sure to include this token in environment variables, such as the Environment Variables on Railway.app.
+Once services are running, access:
 
-3. **PocketBase:**
+- API: http://localhost:5004 (OpenAPI docs: http://localhost:5004/docs)
+- Frontend: http://localhost:2855
 
-   - Switch to the PocketBase directory `cd pocketbase`.
-   - Build the container: `docker build -t flowgen-db .`
-   - Run the container: `docker run -it --rm -p 7676:7676 flowgen-db`
+### Observability with AgentOps
 
-Each new commit to the main branch triggers an automatic deployment on [Railway.app](https://railway.app), ensuring you experience the latest version of the service.
-
-> [!WARNING]
->
-> Changes to Pocketbase project will cause the rebuild and redeployment of all instances, which will swipe all the data.
->
-> Please do not use it for production purpose, and make sure you export flows in time.
-
-Once you've started both the ui and api services by following the steps previously outlined, you can access the application by opening your web browser and navigating to:
-
-- ui: http://localhost:2855
-- api: http://localhost:5004 (OpenAPI docs served at http://localhost:5004/redoc)
-- pocketbase: http://localhost:7676
-
-If your services are started successfully and running on the expected ports, you should see the user interface or receive responses from the api services via this URL.
+We use [AgentOps](https://agentops.ai) to monitor the performance of the system. To enable it, you can set environment variable `AGENTOPS_API_KEY` in `api/.env`.
 
 ## 👨‍💻 Contributing
 
-[![](https://dcbadge.vercel.app/api/server/xBQxwRSWfm)](https://discord.gg/xBQxwRSWfm)
+We welcome all contributions! This includes code, documentation, and other project aspects. Open a [GitHub Issue](https://github.com/hughlv/agentok/issues/new) or join our [Discord Server](https://discord.gg/xBQxwRSWfm).
 
-Contributions are welcome! It's not limited to code, but also includes documentation and other aspects of the project. You can leave your comments on the [Discord Server](https://discord.gg/xBQxwRSWfm).
+Please read our [Contributing Guide](./CONTRIBUTING.md) before getting started.
 
-This project welcomes contributions and suggestions. Please read our [Contributing Guide](./CONTRIBUTING.md) first.
+New to GitHub? Check out their [guide on collaborating with issues and pull requests](https://help.github.com/categories/collaborating-with-issues-and-pull-requests/).
 
-If you are new to GitHub, [here](https://help.github.com/categories/collaborating-with-issues-and-pull-requests/) is a detailed help source on getting involved with development on GitHub.
+Consider contributing to [AG2](https://github.com/ag2ai/ag2) as well, since Agentok Studio builds upon its capabilities.
 
-Please consider contributing to [AutoGen](https://github.com/microsoft/autogen), as FlowGen relies on a robust foundation to deliver its capabilities. Your contributions can help enhance the platform's core functionalities, ensuring a more seamless and efficient development experience for Multi-Agent Applications.
+This project uses [📦🚀semantic-release](https://github.com/semantic-release/semantic-release) for versioning and releases. Releases are triggered manually via GitHub Actions to avoid excessive automation.
 
-This project uses [📦🚀semantic-release](https://github.com/semantic-release/semantic-release) to manage versioning and releases. To avoid too frequent auto-releases, we make it a manual GitHub Action to trigger the release.
-
-To follow the Semantic Release process, we enforced commit-lint convention on commit messages. Please refer to [Commitlint](https://commitlint.js.org/#/) for more details.
+We enforce [Commitlint](https://commitlint.js.org/#/) conventions for commit messages.
 
 ## Contributors Wall
 
-<a href="https://github.com/tiwater/flowgen/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=tiwater/flowgen" />
+<a href="https://github.com/hughlv/agentok/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=hughlv/agentok" />
 </a>
 
 ## 📝 License
 
-The project is licensed under [Apache 2.0 with additional terms and conditions](./LICENSE.md).
+This project is licensed under the [Apache 2.0 License with additional terms and conditions](./LICENSE.md).
+
+## 📖 Citation
+
+If you find this project useful, please consider citing it:
+
+```bibtex
+@misc{agentok,
+  author = {Dustland},
+  title = {Agentok Studio},
+  year = {2025},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/dustland/agentok}}
+}
+```

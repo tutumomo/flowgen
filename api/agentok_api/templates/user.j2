@@ -1,0 +1,64 @@
+# user.j2
+{% macro generate_users(user_nodes) %}
+# User Proxy Agents
+{%- for node in user_nodes %}
+{%- set class_name = node['data']['class_type'] %}
+{%- set name = node['data']['name'] %}
+node_{{ node.id }} = {{ class_name }}(
+    name="{{ name }}",
+    {%- if node['data'].get('system_message') %}
+    system_message="""{{ node['data']['system_message'] }}""",
+    {%- endif %}
+    {%- if node['data'].get('human_input_mode') %}
+    human_input_mode="{{ node['data']['human_input_mode'] }}",
+    {%- endif %}
+    {%- if node.data.termination_msg %}
+    is_termination_msg=lambda msg: msg["content"] is not None and "{{ node['data']['termination_msg'] | lower }}" in msg["content"].lower(),
+    {%- endif %}
+    {%- if node['data'].get('max_consecutive_auto_reply') is not none and node['data'].get('max_consecutive_auto_reply') != 0 %}
+    max_consecutive_auto_reply={{ node['data']['max_consecutive_auto_reply'] }},
+    {%- endif %}
+    {%- if node.data.code_execution_config %}
+    code_execution_config={
+      "executor": autogen.coding.LocalCommandLineCodeExecutor(
+        {%- if node.data.code_execution_config.last_n_messages %}
+        last_n_messages={{ node.data.code_execution_config.last_n_messages }},
+        {%- endif %}
+        {%- if node.data.code_execution_config.work_dir %}
+        work_dir="{{ node.data.code_execution_config.work_dir }}",
+        {%- endif %}
+      )
+    },
+    {%- else %}
+    code_execution_config={ # Make code excution always available for user_proxy nodes
+        "executor": autogen.coding.LocalCommandLineCodeExecutor(
+            work_dir=os.path.join(temp_dir, "user_code"),
+        )
+    },
+    {%- endif %}
+    {%- if node.data.retrieve_config %}
+    retrieve_config={
+      {%- if node.data.retrieve_config.task %}
+      "task": "{{ node.data.retrieve_config.task }}",
+      {%- endif %}
+      {%- if node.data.retrieve_config.custom_text_types %}
+      "custom_text_types": {{ node.data.retrieve_config.custom_text_types }},
+      {%- endif %}
+      {%- if node.data.retrieve_config.chunk_token_size %}
+      "chunk_token_size": {{ node.data.retrieve_config.chunk_token_size }},
+      {%- endif %}
+      {%- if node.data.retrieve_config.client %}
+      "client": {{ node.data.retrieve_config.client }},
+      {%- endif %}
+      "model": config_list[0]["model"],
+      {%- if node.data.retrieve_config.get_or_create %}
+      "get_or_create": {{ node.data.retrieve_config.get_or_create }},
+      {%- endif %}
+    },
+    {%- endif %}
+    {%- if node.data.enable_llm %}
+    llm_config=llm_config,
+    {%- endif %}
+)
+{%- endfor %}
+{% endmacro %}

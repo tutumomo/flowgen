@@ -1,33 +1,13 @@
 # Website
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Documentation site for [Agentok Studio](https://agentok.ai), built with [Nextra](https://nextra.site/) on Next.js.
 
-### Installation
-
-```
-$ pnpm install
-```
-
-### Local Development
-
-```
-$ pnpm start
+```bash
+pnpm install
+pnpm dev    # http://localhost:1578
+pnpm build  # static export to out/
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Content lives in `content/`. Pages are served under `/docs/*`.
 
-### Deployment
-
-Using SSH:
-
-```
-$ USE_SSH=true pnpm run deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> pnpm run deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+For running the full Agentok stack locally, see the root [README.md](../README.md).
