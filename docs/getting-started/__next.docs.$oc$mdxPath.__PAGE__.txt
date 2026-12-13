@@ -1,0 +1,148 @@
+1:"$Sreact.fragment"
+2:I[14667,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],"TOCProvider"]
+3:I[19008,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],"Sidebar"]
+4:I[6976,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],"ClientWrapper"]
+9:I[59219,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],"HeadingAnchor"]
+2a:I[50129,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:I[41206,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],"ImageZoom"]
+2e:I[72799,["/_next/static/chunks/1_krm8koo9r4n.js","/_next/static/chunks/3aie2w8og8cw_.js","/_next/static/chunks/1fwxc1m--n0qn.js","/_next/static/chunks/19dc7pd4yx21w.js","/_next/static/chunks/3z44aihh8g570.js"],""]
+5:Tbfa,---
+position: 1
+---
+
+# Getting Started
+
+## What is Agentok Studio
+
+Agentok Studio is a visual builder for [AG2](https://github.com/ag2ai/ag2) (formerly AutoGen), a multi-agent framework from Microsoft Research and the AG2 community.
+
+AG2 streamlines the creation of multi-agent applications. Agentok Studio adds a drag-and-drop canvas for designing agent workflows, running chats, and exporting self-contained Python code.
+
+## Key Concepts
+
+### Agent
+
+The **Agent** is the core concept in AG2 and Agentok Studio. For most applications this means a **ConversableAgent**, which includes two common types: **AssistantAgent** and **UserProxyAgent**.
+
+- **Assistant Agent** — LLM-powered helper (chatbot, coder, planner, or a mix)
+- **UserProxy Agent** — human interface, code executor, or both
+
+### Workflow
+
+A **Workflow** is a network of agents on the canvas. Most workflows have one UserProxy and one or more Assistants.
+
+### Chat
+
+A **Chat** is a live session started from a workflow.
+
+### Template
+
+A published workflow others can fork or run via a shareable link.
+
+## "Hello World"
+
+### Sign in and create a project
+
+Go to [studio.agentok.ai](https://studio.agentok.ai/auth/login) and sign in with **GitHub**, **Google**, or email.
+
+![Login](./img/login.png)
+
+Open **Projects** and click **Build from Scratch** to create a new workflow.
+
+### Build your first workflow
+
+Clear any sample nodes, then:
+
+1. Click **+** and add an **Assistant** agent.
+2. Add a **User** agent.
+3. Connect them with an edge.
+
+![Adding nodes](./img/node.png)
+
+![Completed flow](./img/flow.png)
+
+Recommended settings:
+
+- **Human Input Mode** → `ALWAYS` so you can intervene at any time
+- **Max Consecutive Auto Replies** → `1` for a simple assistant ↔ user proxy loop
+- Add **Sample Messages** on the Initializer node so users have prompts to click
+
+### Start a chat
+
+Click **Start Chat** in the toolbar. Pick a sample message and send it:
+
+![Chat](./img/chat.png)
+
+> [!TIP]
+> Multi-agent runs can take seconds or minutes. Check [Code & Debugging](/docs/guides/build/code-and-logs) if you need to see what is happening under the hood.
+
+### Inspect the generated code
+
+Click the Python icon in the toolbar:
+
+![Generated Python](./img/python.png)
+
+The script depends on AG2 only. Copy or download it and run locally.
+
+### Publish as a template
+
+From **Projects**, open a workflow card and click **Publish as Template**:
+
+![Projects list](./img/flows.png)
+
+![Publish dialog](./img/publish-as-template.png)
+
+Published templates appear on **Discover**:
+
+![Template page](./img/template.png)
+
+Share the URL so others can chat or fork your workflow.
+
+## Next steps
+
+- [Studio Features](/docs/guides/build) — canvas, patterns, tools, codegen, templates
+- [Concepts](/docs/concepts) — AG2 terminology
+- [Ask Planner example](/docs/examples/ask-planner) — subflows with custom functions
+- [API](/docs/guides/using/api) — integrate chats programmatically
+
+## Further reading
+
+- [AG2 documentation](https://docs.ag2.ai/)
+- [Agentok Studio GitHub](https://github.com/dustland/agentok)0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"x:mx-auto x:flex x:max-w-(--nextra-content-width)","children":["$","$L2",null,{"value":[{"value":"What is Agentok Studio","id":"what-is-agentok-studio","depth":2},{"value":"Key Concepts","id":"key-concepts","depth":2},{"value":"Agent","id":"agent","depth":3},{"value":"Workflow","id":"workflow","depth":3},{"value":"Chat","id":"chat","depth":3},{"value":"Template","id":"template","depth":3},{"value":"”Hello World”","id":"hello-world","depth":2},{"value":"Sign in and create a project","id":"sign-in-and-create-a-project","depth":3},{"value":"Build your first workflow","id":"build-your-first-workflow","depth":3},{"value":"Start a chat","id":"start-a-chat","depth":3},{"value":"Inspect the generated code","id":"inspect-the-generated-code","depth":3},{"value":"Publish as a template","id":"publish-as-a-template","depth":3},{"value":"Next steps","id":"next-steps","depth":2},{"value":"Further reading","id":"further-reading","depth":2}],"children":[["$","$L3",null,{}],["$","$L4",null,{"metadata":{"position":1,"title":"Getting Started","filePath":"content/getting-started/index.md","timestamp":1797152023000},"sourceCode":"$5","children":["$L6","$L7"]}]]}]}],null,"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gBiG0X5xQ1FwWZ2f3IAIf"}
+6:["$","div",null,{"id":"nextra-skip-nav"}]
+7:["$","main",null,{"data-pagefind-body":true,"children":[["$","h1",null,{"className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-bold x:mt-2 x:text-4xl","children":["Getting Started","$undefined"]}],"\n",["$","h2",null,{"id":"what-is-agentok-studio","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["What is Agentok Studio",["$","$L9",null,{"id":"what-is-agentok-studio"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Agentok Studio is a visual builder for ",["$","a",null,{"href":"https://github.com/ag2ai/ag2","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["AG2",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," (formerly AutoGen), a multi-agent framework from Microsoft Research and the AG2 community."]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"AG2 streamlines the creation of multi-agent applications. Agentok Studio adds a drag-and-drop canvas for designing agent workflows, running chats, and exporting self-contained Python code."}],"\n",["$","h2",null,{"id":"key-concepts","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Key Concepts",["$","$L9",null,{"id":"key-concepts"}]]}],"\n",["$","h3",null,{"id":"agent","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Agent",["$","$L9",null,{"id":"agent"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["The ",["$","strong",null,{"children":"Agent"}]," is the core concept in AG2 and Agentok Studio. For most applications this means a ",["$","strong",null,{"children":"ConversableAgent"}],", which includes two common types: ",["$","strong",null,{"children":"AssistantAgent"}]," and ",["$","strong",null,{"children":"UserProxyAgent"}],"."]}],"\n",["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","strong",null,{"children":"Assistant Agent"}]," — LLM-powered helper (chatbot, coder, planner, or a mix)"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","strong",null,{"children":"UserProxy Agent"}]," — human interface, code executor, or both"]}],"\n"]}],"\n",["$","h3",null,{"id":"workflow","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Workflow",["$","$L9",null,{"id":"workflow"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["A ",["$","strong",null,{"children":"Workflow"}]," is a network of agents on the canvas. Most workflows have one UserProxy and one or more Assistants."]}],"\n",["$","h3",null,{"id":"chat","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Chat",["$","$L9",null,{"id":"chat"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["A ",["$","strong",null,{"children":"Chat"}]," is a live session started from a workflow."]}],"\n",["$","h3",null,{"id":"template","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Template",["$","$L9",null,{"id":"template"}]]}],"\n","$La","\n","$Lb","\n","$Lc","\n","$Ld","\n","$Le","\n","$Lf","\n","$L10","\n","$L11","\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29"]}]
+8:["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+a:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"A published workflow others can fork or run via a shareable link."}]
+b:["$","h2",null,{"id":"hello-world","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["”Hello World”",["$","$L9",null,{"id":"hello-world"}]]}]
+c:["$","h3",null,{"id":"sign-in-and-create-a-project","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Sign in and create a project",["$","$L9",null,{"id":"sign-in-and-create-a-project"}]]}]
+d:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Go to ",["$","a",null,{"href":"https://studio.agentok.ai/auth/login","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["studio.agentok.ai",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," and sign in with ",["$","strong",null,{"children":"GitHub"}],", ",["$","strong",null,{"children":"Google"}],", or email."]}]
+e:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Login","placeholder":"blur","src":{"src":"/_next/static/media/login.2-1ta5emzlik0.png","width":3746,"height":2138,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAPElEQVR42m3JywYAIBBA0T6gpx5mIiWRiDb9/7e1azGGu7gcIQ2wiX8ulgCNgTHP2le7TMGnmrArixRIDy4nCPsJLODsAAAAAElFTkSuQmCC"}}]}]
+f:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Open ",["$","strong",null,{"children":"Projects"}]," and click ",["$","strong",null,{"children":"Build from Scratch"}]," to create a new workflow."]}]
+10:["$","h3",null,{"id":"build-your-first-workflow","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Build your first workflow",["$","$L9",null,{"id":"build-your-first-workflow"}]]}]
+11:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Clear any sample nodes, then:"}]
+12:["$","ol",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-decimal x:ms-6","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":["Click ",["$","strong",null,{"children":"+"}]," and add an ",["$","strong",null,{"children":"Assistant"}]," agent."]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Add a ",["$","strong",null,{"children":"User"}]," agent."]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Connect them with an edge."}],"\n"]}]
+13:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Adding nodes","placeholder":"blur","src":{"src":"/_next/static/media/node.3bom_dgc58ixz.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAv0lEQVR42h2LTQqCQABG5w5Bi6IsJ3X6GxqzKcuxEvovkMBOEF2ivdAtOkBL93OMOc6XuHiLx+ORnud8xUyaIRfGYQNDnb6xHWbYkBtaNsLDpZbxCWIZI7z58NUKkyCDkClcPtGEy41Wxwf8dYTdy8PqckCifljIDyw61mQ0VTral8c8QbTZQsVX7LZvBLMn2nSkCWVCT6MTgjBBlqa436447w8Y+wq2yzWp1Zt5o+0WTcstOjarsLpe5S2rl/8BEetHijh92BIAAAAASUVORK5CYII="}}]}]
+14:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Completed flow","placeholder":"blur","src":{"src":"/_next/static/media/flow.0nbysfvwtri2w.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAuUlEQVR42i2MTQqCQACFvUPQpmLMv6Yia0RrlPzPhRFTgrTuCC06g7cQOoR7jzHHeRm1+BaP9/EpxsJ8M28v1zaTJl1J3VxKzaSSrm2pD59CGeuZn2N7iMHPLtzcw86t4OxrWLbTK6qx6Q+JAAtSZI8VoruLJGwR8haq7v0EP6vA+AlBlOAYFSjSFzh/gui7fyEVcAbhdhGohcC1LOF4MTTL7pXReNJMiNV9IRrt1AEyX3TTYc+I0XwAxWBHA1j3UIwAAAAASUVORK5CYII="}}]}]
+15:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Recommended settings:"}]
+16:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","strong",null,{"children":"Human Input Mode"}]," → ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"ALWAYS"}]," so you can intervene at any time"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","strong",null,{"children":"Max Consecutive Auto Replies"}]," → ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"1"}]," for a simple assistant ↔ user proxy loop"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Add ",["$","strong",null,{"children":"Sample Messages"}]," on the Initializer node so users have prompts to click"]}],"\n"]}]
+17:["$","h3",null,{"id":"start-a-chat","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Start a chat",["$","$L9",null,{"id":"start-a-chat"}]]}]
+18:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Click ",["$","strong",null,{"children":"Start Chat"}]," in the toolbar. Pick a sample message and send it:"]}]
+19:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Chat","placeholder":"blur","src":{"src":"/_next/static/media/chat.0tpxm8jn8fwri.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAvklEQVR42i3MyQ2CQABGYXow8eIBFBgGXMcgiguiuMWYEYzExLhVYGIT1EERc6eMKedXo4d3+/IUwzJz1vNkvcWkSR2pm7bUiS3tRlsaFskVyljB/Ajt/hSDrQtv5WGVnjFep6i7fqFoRrPohxxsOMP84SA4dbBJntjELzTd8Af8eQI2WGAYhBhNI4TLGJNoB9pg/8OMo/sB8Y7juI9xuNzAr3cEfF0opXIlq6hEfFNrVGg6FVXiCNV0hEas7A0n5Uh1L+GtZwAAAABJRU5ErkJggg=="}}]}]
+1a:["$","blockquote",null,{"className":"x:not-first:mt-[1.25em] x:border-gray-300 x:italic x:text-gray-700 x:dark:border-gray-700 x:dark:text-gray-400 x:border-s-2 x:ps-[1.5em]","children":["\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["[!TIP]\nMulti-agent runs can take seconds or minutes. Check ",["$","$L2e",null,{"href":"/docs/guides/build/code-and-logs","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"Code & Debugging"}]," if you need to see what is happening under the hood."]}],"\n"]}]
+1b:["$","h3",null,{"id":"inspect-the-generated-code","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Inspect the generated code",["$","$L9",null,{"id":"inspect-the-generated-code"}]]}]
+1c:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Click the Python icon in the toolbar:"}]
+1d:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Generated Python","placeholder":"blur","src":{"src":"/_next/static/media/python.16qhf8nisaam5.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAg0lEQVR42mXKQQqDMBBA0ZzAgoGEoibOJI4RSUvpHT2Hh+g+x5jjTAOF2uLir/5TGHC/P568rJkjzYyRGAIxpZU9wK5GhJJvWea0CMZJAGMtCIZJrl1X1ND3hagOAHHO/WWMKcq5oQIS7/23A9gPmNMBxh9gbQWtbjdrzUtrfappLtsbjF06re3lX10AAAAASUVORK5CYII="}}]}]
+1e:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"The script depends on AG2 only. Copy or download it and run locally."}]
+1f:["$","h3",null,{"id":"publish-as-a-template","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Publish as a template",["$","$L9",null,{"id":"publish-as-a-template"}]]}]
+20:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["From ",["$","strong",null,{"children":"Projects"}],", open a workflow card and click ",["$","strong",null,{"children":"Publish as Template"}],":"]}]
+21:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Projects list","placeholder":"blur","src":{"src":"/_next/static/media/flows.3ofzat-wppm_e.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAArklEQVR42h2KSw6CMABEewtjNLGBIqAFRPyhgBA+Gg3IRo/EOTgErnuMHmeULl5eZvKIxljv+TtprRzJTFvqS1tqhiXN/6aa3hNqcLH2IzjBFWF5x6m4gW8TcD8GNRyhAh4k8A4Zik+L/N3C3acYvwXjgtj+XkRVjXNeI8yeyqf0gah8YckDQVabo4iKGnHZIK5axaVoFCbfCTKd045Z7ldXeAOzN8No3XSHyYx2PzdZRnp3ip9aAAAAAElFTkSuQmCC"}}]}]
+22:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Publish dialog","placeholder":"blur","src":{"src":"/_next/static/media/publish-as-template.0dwm5o_oavnyw.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAo0lEQVR42kWKyRGCMBhGU4HLiGzZSEIimyIMBw8uw9gbdVCE95SRcn4JHjy8mW95iDI2l3XjZG4cy4RjXDi6IJV2hNIZBRG2mGsg2QlUdQZZNoC5Ab8FEbHoEGKbMg1UVlANDzDtDYgowG/+QzHJrCoukNcdDOMb+ucIqmwhX4hSblFChfXFNB30r/uKrq8/AS/Cdh9MYUw/x5ishMk/b3aH6QvBNTzfBttynwAAAABJRU5ErkJggg=="}}]}]
+23:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Published templates appear on ",["$","strong",null,{"children":"Discover"}],":"]}]
+24:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L2d",null,{"alt":"Template page","placeholder":"blur","src":{"src":"/_next/static/media/template.2ocx41ddu02l3.png","width":2446,"height":1956,"blurWidth":8,"blurHeight":6,"blurDataURL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAu0lEQVR42m2MuwqCYACFfYegoaCsNCrTLmaJkpeEUgKJMKQ7FLREQy/R0hYtTTn1BO3/Y/yPc9JaGw4c+D4+pshxUVs1aEMxqdBUaU2SaUVo0ZrYpmyxFDGFskh6hgvNHkN3fPRsF5JiQuxYYPk6Yfhqi1xvdzxeT+xOZ4w2DobBAX3niDwXCywvEm+yhD/bwg3mmK5ChOs9LG/xE3IlgdRlE1KcbHQtyNoAiu58f8KYVDp7yeTK739L2AdyB0nGpNnJKAAAAABJRU5ErkJggg=="}}]}]
+25:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Share the URL so others can chat or fork your workflow."}]
+26:["$","h2",null,{"id":"next-steps","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Next steps",["$","$L9",null,{"id":"next-steps"}]]}]
+27:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","$L2e",null,{"href":"/docs/guides/build","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"Studio Features"}]," — canvas, patterns, tools, codegen, templates"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","$L2e",null,{"href":"/docs/concepts","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"Concepts"}]," — AG2 terminology"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","$L2e",null,{"href":"/docs/examples/ask-planner","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"Ask Planner example"}]," — subflows with custom functions"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","$L2e",null,{"href":"/docs/guides/using/api","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"API"}]," — integrate chats programmatically"]}],"\n"]}]
+28:["$","h2",null,{"id":"further-reading","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Further reading",["$","$L9",null,{"id":"further-reading"}]]}]
+29:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":["$","a",null,{"href":"https://docs.ag2.ai/","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["AG2 documentation",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["$","a",null,{"href":"https://github.com/dustland/agentok","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["Agentok Studio GitHub",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]}],"\n"]}]
+2c:null
